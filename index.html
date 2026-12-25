@@ -1,694 +1,561 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Stacy Keago | Data Portfolio</title>
-
-    <!-- Google Tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-R71825VDTK"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-R71825VDTK');
-    </script>
-
-    <!-- Google Fonts & FontAwesome -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-    <style>
-        :root {
-            --pink-bg: #E8C5D8;
-            --pink-card: #F4DFEA;
-            --green-bg: #2D4A27;
-            --green-card: #233B1E;
-            --text-dark: #2D4A27;
-            --text-light: #F4DFEA;
-            --accent-gold: #D4AF37;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Plus Jakarta Sans', sans-serif;
-            background-color: var(--pink-bg);
-            color: var(--text-dark);
-            overflow-x: hidden;
-            line-height: 1.6;
-        }
-
-        h1, h2, h3, .serif-font {
-            font-family: 'Playfair Display', serif;
-            letter-spacing: -0.5px;
-        }
-
-        /* Fixed Navigation */
-        .navbar {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 24px 8%;
-            position: fixed;
-            top: 0;
-            width: 100%;
-            z-index: 1000;
-            background: rgba(232, 197, 216, 0.95);
-            backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(45, 74, 39, 0.15);
-            transition: all 0.3s ease;
-        }
-
-        .navbar.green-mode {
-            background: rgba(45, 74, 39, 0.95);
-            border-bottom: 1px solid rgba(244, 223, 234, 0.15);
-        }
-
-        .logo {
-            font-size: 3rem !important;
-            font-weight: 700;
-            color: var(--green-bg);
-            text-decoration: none;
-            transition: color 0.3s;
-        }
-
-        .navbar.green-mode .logo, .navbar.green-mode .nav-links a {
-            color: var(--text-light);
-        }
-
-        .nav-links {
-            display: flex;
-            gap: 36px;
-            list-style: none;
-        }
-
-        .nav-links a {
-            color: var(--green-bg);
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 1.6rem !important;
-            transition: opacity 0.3s;
-        }
-
-        .nav-links a:hover {
-            opacity: 0.7;
-        }
-
-        .section-pink {
-            background-color: var(--pink-bg);
-            color: var(--text-dark);
-            padding: 120px 8% 60px;
-        }
-
-        /* Reduced vertical padding for education section */
-        .section-green {
-            background-color: var(--green-bg);
-            color: var(--text-light);
-            padding: 90px 8% 60px;
-        }
-
-        .section-header {
-    text-align: center;
-    font-size: 2.5rem;
-    margin: 0 auto 35px;
-    max-width: 800px;
-    text-transform: uppercase;
-}
-
-        /* Hero / About */
-        #home { 
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    max-width: 1200px;
-    margin: 0 auto;
-    padding-top: 120px;
-    padding-bottom: 60px;
-    gap: 40px;
-}
-  .hero-text {
-    padding-left: 60px;
-}         
-        .hero-text h1 {
-            font-size: 3.8rem;
-            margin-bottom: 15px;
-            line-height: 1.1;
-        }
-
-        .hero-text p {
-            font-size: 1.2rem;
-            margin-bottom: 25px;
-            max-width: 580px;
-        }
-
-        .profile-img-container img {
-            width: 320px;
-            height: 320px;
-            object-fit: cover;
-            border-radius: 50%;
-            border: 4px solid var(--green-bg);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
-        }
-
-        .social-buttons {
-            display: flex;
-            gap: 24px;
-            margin-top: 30px;
-        }
-
-        .btn-icon {
-            width: 80px !important;
-            height: 80px !important;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-            font-size: 2.8rem !important;
-            color: #ffffff !important;
-            transition: all 0.3s ease;
-            box-shadow: 0 6px 18px rgba(0,0,0,0.25);
-        }
-
-        .btn-icon.linkedin { background-color: #0A66C2 !important; }
-        .btn-icon.github { background-color: #181717 !important; }
-        .btn-icon.hackerrank { background-color: #2EC4B6 !important; }
-
-        .btn-icon:hover {
-            transform: translateY(-6px) scale(1.1);
-            box-shadow: 0 12px 26px rgba(0,0,0,0.35);
-        }
-
-        /* EDUCATION SECTION STYLES */
-        .education-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 30px;
-            align-items: start;
-            max-width: 1100px;
-            margin: 0 auto;
-        }
-
-        .edu-card-container {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-        }
-
-        .edu-image-frame {
-            width: 100%;
-            max-width: 300px;
-            height: 270px;
-            position: relative;
-            margin-bottom: 18px;
-            overflow: hidden;
-            background: #192c15;
-            clip-path: path("M 0 25 Q 150 -15 300 25 L 300 245 Q 150 285 0 245 Z");
-            transition: transform 0.3s ease;
-        }
-
-        .edu-image-frame img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-            transform: scale(1.18);
-            transform-origin: center center;
-            transition: transform 0.3s ease;
-        }
-
-        .edu-image-frame img.brandenburg-img {
-            object-position: center 30%;
-        }
-
-        .edu-image-frame img.moringa-img {
-            object-position: center 45%;
-        }
-
-        .edu-image-frame img.nairobi-img {
-            object-position: center 25%;
-        }
-
-        .edu-card-container:hover .edu-image-frame img {
-            transform: scale(1.25);
-        }
-
-        .edu-details {
-            width: 100%;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: flex-start;
-            min-height: 120px;
-        }
-
-        .edu-details h3 {
-            font-size: 1.4rem;
-            color: var(--text-light);
-            margin-bottom: 6px;
-            line-height: 1.25;
-            min-height: 3.6em;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .edu-details p {
-            font-size: 1rem;
-            color: rgba(244, 223, 234, 0.85);
-            margin-bottom: 6px;
-            min-height: 2.4em;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .edu-date {
-            font-weight: 700;
-            color: var(--accent-gold);
-            font-size: 0.95rem;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        /* Skills Tabs */
-        .skills-tabs {
-            display: flex;
-            justify-content: center;
-            gap: 12px;
-            margin-bottom: 40px;
-            flex-wrap: wrap;
-        }
-
-        .tab-btn {
-            padding: 12px 24px;
-            border: 2px solid var(--green-bg);
-            background: transparent;
-            color: var(--text-dark);
-            font-weight: 700;
-            font-size: 1rem;
-            font-family: inherit;
-            cursor: pointer;
-            border-radius: 25px;
-            transition: all 0.3s ease;
-        }
-
-        .tab-btn.active, .tab-btn:hover {
-            background: var(--green-bg);
-            color: var(--text-light);
-        }
-
-        .skills-display-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-            gap: 20px;
-        }
-
-        .skill-item {
-            background: var(--pink-card);
-            border: 1px solid var(--green-bg);
-            padding: 18px;
-            text-align: center;
-            font-weight: 600;
-            font-size: 1.05rem;
-            border-radius: 12px;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 12px;
-        }
-
-        .skill-item:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 20px rgba(45, 74, 39, 0.15);
-        }
-
-        /* Projects */
-        .bracket-card {
-            position: relative;
-            padding: 35px;
-            background: var(--pink-card);
-            color: var(--text-dark);
-            clip-path: polygon(
-                0% 15px, 15px 0%, calc(100% - 15px) 0%, 100% 15px,
-                100% calc(100% - 15px), calc(100% - 15px) 100%, 15px 100%, 0% calc(100% - 15px)
-            );
-            border: 2px solid var(--green-bg);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .green-section .bracket-card {
-            background: var(--green-card);
-            color: var(--text-light);
-            border: 2px solid var(--pink-bg);
-        }
-
-        .projects-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-        }
-
-        .project-card h3 {
-            font-size: 1.6rem;
-            margin-bottom: 12px;
-        }
-
-        .project-tags {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-            margin: 15px 0;
-        }
-
-        .tag-pill {
-            padding: 4px 12px;
-            background: rgba(232, 197, 216, 0.2);
-            border: 1px solid var(--pink-bg);
-            color: var(--pink-bg);
-            font-size: 0.85rem;
-            border-radius: 15px;
-        }
-
-        /* Contact */
-        .contact-form-container {
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        .custom-form {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
-
-        .custom-form input, .custom-form textarea {
-            width: 100%;
-            padding: 14px;
-            background: var(--pink-card);
-            border: 2px solid var(--green-bg);
-            color: var(--text-dark);
-            font-family: inherit;
-            border-radius: 8px;
-            font-size: 1rem;
-        }
-
-        .custom-form input:focus, .custom-form textarea:focus {
-            outline: none;
-            border-color: var(--accent-gold);
-        }
-
-        .submit-btn {
-            padding: 14px 30px;
-            background: var(--green-bg);
-            color: var(--text-light);
-            border: none;
-            font-weight: 700;
-            font-size: 1rem;
-            cursor: pointer;
-            border-radius: 8px;
-            transition: all 0.3s ease;
-            text-transform: uppercase;
-        }
-
-        .submit-btn:hover {
-            background: #1e331a;
-            transform: translateY(-2px);
-        }
-
-        @media (max-width: 900px) {
-            .education-grid {
-                grid-template-columns: 1fr;
-            }
-
-            #home {
-                flex-direction: column-reverse;
-                text-align: center;
-                padding-top: 150px;
-            }
-
-            .hero-text p {
-                margin: 0 auto 25px;
-            }
-
-            .social-buttons {
-                justify-content: center;
-            }
-
-            .nav-links {
-                gap: 18px;
-            }
-
-            .nav-links a {
-                font-size: 1.2rem !important;
-            }
-            
-            .logo {
-                font-size: 2.2rem !important;
-            }
-
-            .edu-details h3, .edu-details p {
-                min-height: auto;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stacy Keago | Data portfolio</title>
+<meta name="claude:search" content="Animated personal portfolio website for Stacy Keago, data scientist and analyst in Berlin. Drifting digits assemble into greetings in English, Kiswahili and German. Three projects with live demos, a skills word wall, education and a postcard contact form with swappable stamps, in pink and forest green.">
+<meta name="description" content="Stacy Keago is a data scientist and analyst in Berlin, studying for a Master's in Data Analytics. Projects in machine learning, computer vision and data security.">
+<meta property="og:title" content="Stacy Keago | Data portfolio">
+<meta property="og:description" content="Data scientist and analyst in Berlin. Machine learning, computer vision and data security projects.">
+<meta property="og:image" content="https://stacykeago.github.io/photo.jpg">
+<meta property="og:url" content="https://stacykeago.github.io/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@500;800&family=Gochi+Hand&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--pink:#e8c5d8;--blush:#f8e9f1;--green:#2d4a27;--deep:#1c3218;--maize:#f3bd3a;--red:#b8233f;--pad:clamp(16px,5vw,72px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:0}
+body{margin:0;background:var(--pink);color:var(--green);font:17px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h2,h3,.big{font-family:Gabarito,"Arial Rounded MT Bold",system-ui,sans-serif;font-weight:800;line-height:1.02;letter-spacing:-.02em}
+h2{font-size:clamp(40px,7vw,88px)}
+h3{font-size:clamp(28px,3.4vw,44px);text-wrap:balance}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:2px}
+a:hover{text-decoration-thickness:4px}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.dark{background:var(--deep);color:var(--blush)}
+.dark :focus-visible{outline-color:var(--maize)}
+section{padding:clamp(72px,10vw,136px) var(--pad)}
+.wrap{max-width:1240px;margin-inline:auto}
+.links{display:flex;flex-wrap:wrap;gap:4px 28px;font-weight:700}
+.links a{padding-block:10px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:820px){section:not(#home){padding-top:116px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body>
 
-    <!-- Header Navigation -->
-    <nav class="navbar" id="navbar">
-        <a href="#" class="logo serif-font">Stacy Keago</a>
-        <ul class="nav-links">
-            <li><a href="#home">About</a></li>
-            <li><a href="#education">Education</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-    </nav>
+<style>
+nav{position:fixed;inset:0 0 auto;z-index:9;display:flex;justify-content:space-between;align-items:center;gap:4px 24px;padding:10px var(--pad);background:var(--pink);transition:background .35s,color .35s}
+nav.on-dark{background:var(--deep);color:var(--blush)}
+nav a{text-decoration:none;font-weight:700;padding-block:10px}
+nav a:hover{text-decoration:underline;text-decoration-thickness:3px}
+nav .name{font:800 24px/1 Gabarito,system-ui,sans-serif;letter-spacing:-.01em}
+nav div{display:flex;gap:clamp(12px,2.4vw,32px)}
+@media(max-width:700px){nav{flex-wrap:wrap;padding-block:6px 2px}nav .name{width:100%;padding-block:6px 0}nav div{width:100%;justify-content:space-between;font-size:15px}}
+</style>
+<nav id="nav" aria-label="Main">
+  <a class="name" href="#home">Stacy Keago</a>
+  <div><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact">Contact</a></div>
+</nav>
 
-    <!-- Hero / About Section -->
-    <section class="section-pink" id="home">
-        <div class="hero-text">
-            <h1 class="serif-font">Hello, I'm Stacy! 👋</h1>
-            <p>I am a passionate <strong>Data Scientist & Analyst</strong> currently pursuing my Master's in Data Analytics in Berlin. I specialize in uncovering strategic insights from complex datasets.</p>
-            
-            <div class="social-buttons">
-                <a href="https://www.linkedin.com/in/moraas/" target="_blank" class="btn-icon linkedin" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                <a href="https://github.com/stacykeago" target="_blank" class="btn-icon github" title="GitHub"><i class="fab fa-github"></i></a>
-                <a href="https://www.hackerrank.com/profile/Kstacy" target="_blank" class="btn-icon hackerrank" title="HackerRank"><i class="fab fa-hackerrank"></i></a>
-            </div>
-        </div>
+<main>
+<style>
+#home{position:relative;display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);min-height:min(100svh,940px);padding:0}
+#digits{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero{display:flex;flex-direction:column;padding:104px var(--pad) 40px;position:relative;z-index:1}
+#stage{flex:1;min-height:260px;display:flex;align-items:center}
+#stage h1{font:800 clamp(52px,8.4vw,128px)/1 Gabarito,system-ui,sans-serif;letter-spacing:-.02em}
+.js #stage h1{opacity:0}
+.langs{display:flex;flex-wrap:wrap;gap:8px;margin-block:12px 24px}
+.pill{min-height:44px;padding:8px 18px;border:2px solid currentColor;border-radius:99px;background:none;font-weight:700;cursor:pointer;transition:background .25s,color .25s}
+.pill:hover{background:#2d4a2720}
+.pill[aria-pressed=true]{background:var(--green);color:var(--blush);border-color:var(--green)}
+.langs .quiet{border-color:transparent;text-decoration:underline;text-underline-offset:.22em}
+.intro{max-width:56ch;font-size:clamp(17px,1.5vw,20px);margin-bottom:16px}
+.me{position:relative;z-index:1;overflow:hidden;background:var(--green)}
+.me img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 30%}
+@media(max-width:820px){#home{grid-template-columns:1fr;min-height:0}.hero{padding-top:108px;padding-bottom:32px}#stage{min-height:300px}.me{height:110vw;max-height:560px}}
+</style>
+<section id="home" data-tone="pink">
+  <canvas id="digits" aria-hidden="true"></canvas>
+  <div class="hero">
+    <div id="stage"><h1>Hello, I'm Stacy</h1></div>
+    <div class="langs" role="group" aria-label="Greeting language">
+      <button class="pill" data-l="0" aria-pressed="true">English</button>
+      <button class="pill" data-l="1" aria-pressed="false">Kiswahili</button>
+      <button class="pill" data-l="2" aria-pressed="false">Deutsch</button>
+      <button class="pill quiet" id="pause">Pause</button>
+    </div>
+    <p class="intro">I'm a data scientist and analyst in Berlin, working towards my Master's in Data Analytics. I dig through complex datasets until the numbers start saying something useful.</p>
+    <div class="links"><a href="https://www.linkedin.com/in/moraas/">LinkedIn</a><a href="https://github.com/stacykeago">GitHub</a><a href="https://www.hackerrank.com/profile/Kstacy">HackerRank</a></div>
+  </div>
+  <div class="me"><img src="photo.jpg" width="825" height="1100" alt="Portrait of Stacy Keago in a white shirt"></div>
+</section>
 
-        <div class="profile-img-container">
-            <img src="photo.jpg" alt="Stacy Keago">
-        </div>
-    </section>
+<style>
+.proj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,6vw,88px);align-items:center;margin-top:clamp(64px,9vw,120px)}
+.proj:nth-of-type(even) .show{order:2}
+.proj p{margin-block:18px;max-width:58ch}
+.proj .tools{color:var(--pink);font-weight:600}
+.show canvas{display:block;width:100%}
+.cap{display:flex;justify-content:space-between;gap:16px;margin-top:14px;font-size:15px}
+.cap b{display:block;font:800 clamp(30px,3.6vw,46px)/1.05 Gabarito,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.cap span:first-child b{color:var(--maize)}.cap span+span b{color:var(--pink)}
+.bar{display:grid;grid-template-columns:3.6em 1fr;gap:12px;align-items:center;height:28px;font-size:15px;font-variant-numeric:tabular-nums}
+.bar span{text-align:right}
+.bar i{display:block;height:18px;min-width:3px;background:var(--pink);transform-origin:left;transition:transform 1.1s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*60ms)}
+.bar:first-child i{background:var(--maize)}
+.js .wait .bar i{transform:scaleX(0)}
+#pic{image-rendering:pixelated;aspect-ratio:48/30}
+.stego label{display:block;font-weight:700;margin-block:18px 6px}
+.stego .row{display:flex;flex-wrap:wrap;gap:10px}
+.stego input{flex:1 1 200px;min-height:48px;padding:8px 14px;font-size:17px;border:2px solid var(--pink);background:var(--green);border-radius:6px}
+.solid{min-height:48px;padding:10px 22px;border:0;border-radius:6px;background:var(--pink);color:var(--deep);font-weight:700;cursor:pointer}
+.solid:hover{background:#fff}
+.stego output{display:block;margin-top:12px;min-height:1.6em;overflow-wrap:anywhere}
+@media(max-width:820px){.proj{grid-template-columns:1fr}.proj:nth-of-type(even) .show{order:0}}
+</style>
+<section id="projects" class="dark" data-tone="dark"><div class="wrap">
+  <h2 data-decode>Projects</h2>
 
-    <!-- Refined Education Section -->
-    <section class="section-green green-section" id="education">
-        <h2 class="section-header serif-font">Education</h2>
-        <div class="education-grid">
-            
-            <!-- Master's Degree -->
-            <div class="edu-card-container">
-                <div class="edu-image-frame">
-                    <img src="brandenburg.jpg" alt="Berlin Brandenburg Gate" class="brandenburg-img">
-                </div>
-                <div class="edu-details">
-                    <h3 class="serif-font">M.Sc. in Data Analytics</h3>
-                    <p>Berlin School of Business and Innovation</p>
-                    <div class="edu-date">August 2027 (Expected)</div>
-                </div>
-            </div>
+  <article class="proj">
+    <div class="show"><canvas id="maize" role="img" aria-label="582 dots, one per photo, sorting into 466 training photos and 116 validation photos"></canvas>
+      <div class="cap"><span><b data-n="466">466</b>photos to learn from</span><span><b data-n="116">116</b>photos to check it</span></div></div>
+    <div><h3>Maize crop disease detection</h3>
+      <p>A computer vision model that looks at a photo of a maize plant and works out which disease it has, so farmers can act before it spreads. The photos fall into six classes. I built it in a team of five.</p>
+      <p class="tools">Python, TensorFlow, computer vision</p>
+      <a href="https://github.com/stacykeago/Maize-Crop-Disease-Detection-Using-Machine-Learning-and-Computer-Vision"><b>View the maize code</b></a></div>
+  </article>
 
-            <!-- Graduate Diploma -->
-            <div class="edu-card-container">
-                <div class="edu-image-frame">
-                    <img src="moringa.jpg" alt="Coding Bootcamp Screen" class="moringa-img">
-                </div>
-                <div class="edu-details">
-                    <h3 class="serif-font">Graduate Diploma in Data Science</h3>
-                    <p>Moringa School</p>
-                    <div class="edu-date">2022</div>
-                </div>
-            </div>
+  <article class="proj">
+    <div class="show wait" data-see><div id="bars" role="img" aria-label="Test claims by outcome: one outcome holds 11,136 of 14,980 claims, the other nine share the rest"></div>
+      <p style="font-size:15px;margin:14px 0 0">14,980 test claims, split by their ten outcomes</p></div>
+    <div><h3>Health insurance claim rejection</h3>
+      <p>A model that predicts what will happen to a health insurance claim, built on a set of 50,000. Almost three quarters of the test claims ended the same way, so the challenge is spotting the rare ones.</p>
+      <p class="tools">Python, XGBoost, LightGBM, scikit-learn, BigQuery</p></div>
+  </article>
 
-            <!-- Bachelor's Degree -->
-            <div class="edu-card-container">
-                <div class="edu-image-frame">
-                    <img src="nairobi.jpg" alt="Nairobi Skyline" class="nairobi-img">
-                </div>
-                <div class="edu-details">
-                    <h3 class="serif-font">B.Sc. in Occupational Health & Safety</h3>
-                    <p>Kenyatta University</p>
-                    <div class="edu-date">2021</div>
-                </div>
-            </div>
+  <article class="proj">
+    <div class="show stego"><canvas id="pic" width="48" height="30" role="img" aria-label="Pixel picture of the Berlin TV tower at sunset, carrying your message in its last bits"></canvas>
+      <label for="msg">Hide a message in this picture</label>
+      <div class="row"><input id="msg" maxlength="40" value="Hello from Berlin" autocomplete="off"><button class="solid" id="peek" aria-pressed="false">Show hidden bits</button></div>
+      <output id="read" for="msg"></output></div>
+    <div><h3>Secret messages in images</h3>
+      <p>A security pipeline that encrypts a message with AES-256-GCM, then tucks it into the last bit of an image's pixels. The picture looks exactly the same.</p>
+      <p>Try it here. This demo runs the hiding step for real, without the encryption.</p>
+      <p class="tools">Python, cryptography, NumPy</p>
+      <a href="https://github.com/stacykeago"><b>Visit my GitHub</b></a></div>
+  </article>
+</div></section>
 
-        </div>
-    </section>
+<style>
+#cats{display:flex;flex-wrap:wrap;gap:8px;margin-block:32px 36px}
+#wall{display:flex;flex-wrap:wrap;gap:.12em .55em;margin:0;padding:0;list-style:none;font:800 clamp(28px,4.7vw,62px)/1.14 Gabarito,system-ui,sans-serif;letter-spacing:-.02em}
+#wall li{transition:opacity .4s,color .4s,transform .4s}
+#wall.pick li{opacity:.2}
+#wall.pick li.hit{opacity:1;color:var(--red)}
+</style>
+<section id="skills" data-tone="pink"><div class="wrap">
+  <h2 data-decode>Skills</h2>
+  <div id="cats" role="group" aria-label="Highlight skills by type"></div>
+  <ul id="wall"></ul>
+</div></section>
 
-    <!-- Skills Section -->
-    <section class="section-pink" id="skills">
-        <h2 class="section-header serif-font">Skills & Expertise</h2>
-        
-        <div class="skills-tabs">
-            <button class="tab-btn active" onclick="filterSkills('all', event)">All</button>
-            <button class="tab-btn" onclick="filterSkills('prog-lang', event)">Programming Languages</button>
-            <button class="tab-btn" onclick="filterSkills('spoken-lang', event)">Spoken Languages</button>
-            <button class="tab-btn" onclick="filterSkills('bi', event)">BI & Visualization</button>
-            <button class="tab-btn" onclick="filterSkills('ds', event)">Data Science</button>
-            <button class="tab-btn" onclick="filterSkills('tools', event)">Tools</button>
-            <button class="tab-btn" onclick="filterSkills('ai', event)">AI Workflows</button>
-        </div>
+<style>
+#education{overflow:clip}
+#trip{font-size:clamp(84px,19vw,300px);white-space:nowrap;width:max-content;color:var(--pink);margin:32px 0 -.32em;position:relative;z-index:1;will-change:transform;line-height:1}
+.edu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px)}
+.edu img{display:block;width:100%;height:clamp(300px,36vw,480px);object-fit:cover;margin-bottom:20px}
+.edu h3{font-size:clamp(24px,2.2vw,32px)}
+.edu p{margin-top:8px}
+.edu .yr{color:var(--maize);font-weight:700}
+@media(max-width:820px){.edu{grid-template-columns:1fr;gap:44px}}
+</style>
+<section id="education" class="dark" data-tone="dark"><div class="wrap">
+  <h2 data-decode>Education</h2>
+  <p id="trip" class="big">Nairobi to Berlin</p>
+  <div class="edu">
+    <article><img src="nairobi.jpg" loading="lazy" alt="Nairobi's KICC tower lit up at dusk" style="object-position:50% 30%"><h3>BSc Occupational Health and Safety</h3><p>Kenyatta University</p><p class="yr">2021</p></article>
+    <article><img src="moringa.jpg" loading="lazy" alt="Code on two monitors in a dark room"><h3>Graduate Diploma in Data Science</h3><p>Moringa School</p><p class="yr">2022</p></article>
+    <article><img src="brandenburg.jpg" loading="lazy" alt="Brandenburg Gate in Berlin under a blue sky" style="object-position:50% 58%"><h3>MSc Data Analytics</h3><p>Berlin School of Business and Innovation</p><p class="yr">Expected August 2027</p></article>
+  </div>
+</div></section>
 
-        <div class="skills-display-grid" id="skills-grid"></div>
-    </section>
+<style>
+#contact{overflow:clip}
+#contact .lead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 48px;margin-bottom:48px}
+#contact .lead p{max-width:44ch}
+.desk{position:relative;max-width:980px;margin-inline:auto}
+#form{position:relative;padding:14px;border-radius:10px;transform:rotate(-1.6deg);transition:transform .5s cubic-bezier(.3,1.6,.5,1);background:repeating-linear-gradient(-45deg,var(--red) 0 16px,var(--blush) 16px 32px,var(--green) 32px 48px,var(--blush) 48px 64px);box-shadow:0 26px 40px -22px #1c321880}
+#form:focus-within{transform:none}
+.card{display:grid;grid-template-columns:1.15fr 1fr;background:#fffafc;border-radius:3px}
+.card>div{padding:clamp(20px,3vw,36px)}
+.card>div+div{border-left:2px solid #2d4a2740;display:flex;flex-direction:column;gap:18px}
+#form label{font-weight:700;font-size:15px;display:block}
+#form input,#form textarea{display:block;width:100%;border:0;border-radius:0;background:none;padding:0 4px;color:var(--green);font:27px/40px "Gochi Hand","Bradley Hand","Comic Sans MS",cursive}
+#form input{height:44px;border-bottom:2px dashed #2d4a2780}
+#form textarea{height:282px;margin-top:6px;resize:none;background:repeating-linear-gradient(transparent 0 38px,#2d4a2740 38px 40px) local}
+#form ::placeholder{color:#2d4a27a6;opacity:1}
+.post{display:flex;justify-content:space-between;gap:12px;min-height:138px}
+.to{font:27px/1.25 "Gochi Hand","Bradley Hand","Comic Sans MS",cursive}
+.stampbox{position:relative;flex:none}
+#stamp{display:block;width:108px;height:132px;padding:8px;border:0;cursor:pointer;background:radial-gradient(circle at 6px 6px,transparent 3.4px,var(--pink) 3.8px) -6px -6px/12px 12px;transform:rotate(4deg);transition:transform .35s cubic-bezier(.3,1.8,.5,1)}
+#stamp:hover{transform:rotate(-5deg) scale(1.07)}
+#stamp.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{transform:rotate(26deg) scale(.4)}}
+#stamp svg{display:block;width:100%;height:100%}
+#mark{position:absolute;left:-52px;top:38px;width:112px;color:var(--red);opacity:0;pointer-events:none;transform:rotate(-14deg)}
+.sending #mark{opacity:.9;animation:thunk .4s cubic-bezier(.3,1.5,.5,1)}
+@keyframes thunk{0%{opacity:0;transform:rotate(6deg) scale(2.6)}}
+#form .solid{align-self:start;border-radius:99px;font:800 21px/1 Gabarito,system-ui,sans-serif;padding:14px 28px;background:var(--red);color:#fff;transition:transform .3s cubic-bezier(.3,1.8,.5,1)}
+#form .solid:hover{background:var(--green);transform:rotate(-3deg) scale(1.05)}
+#sent{margin:0;font-weight:700;font-size:15px}
+#form.fly{animation:fly 1.5s cubic-bezier(.5,-.25,.7,.6) forwards;pointer-events:none}
+@keyframes fly{35%{transform:rotate(5deg) scale(.55)}100%{transform:translate(75vw,-85vh) rotate(38deg) scale(.08)}}
+#thanks{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;text-align:center}
+#thanks .big{font-size:clamp(38px,6vw,72px);animation:pop .6s cubic-bezier(.3,1.6,.5,1)}
+[hidden]{display:none!important}
+@media(max-width:700px){.card{grid-template-columns:1fr}.card>div:last-child{order:-1;border:0;border-bottom:2px solid #2d4a2740}.card>div:last-child .solid,.card #sent{display:none}#form textarea{height:202px}.below{display:block!important}#form{padding:10px}}
+.below{display:none}.below .solid{margin-top:18px}.below #sent2{font-weight:700;font-size:15px;margin-top:10px}
+</style>
+<section id="contact" data-tone="pink"><div class="wrap">
+  <div class="lead"><h2 data-decode>Send me a postcard</h2>
+    <div><p>A dataset, a role, a question or just hello. It lands straight in my inbox.</p>
+    <div class="links"><a href="https://www.linkedin.com/in/moraas/">LinkedIn</a><a href="https://github.com/stacykeago">GitHub</a><a href="https://www.hackerrank.com/profile/Kstacy">HackerRank</a></div></div></div>
+  <div class="desk">
+    <form id="form" action="https://formspree.io/f/mbllpbwk" method="POST"><div class="card">
+      <div><label for="f-msg">Your message</label><textarea id="f-msg" name="message" placeholder="Dear Stacy," required></textarea>
+        <div class="below"><button class="solid">Post it</button><p id="sent2" role="status"></p></div></div>
+      <div>
+        <div class="post"><div class="to">To Stacy,<br>Berlin</div>
+          <div class="stampbox"><button type="button" id="stamp"></button>
+            <svg id="mark" viewBox="0 0 112 76" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="38" cy="38" r="33"/><circle cx="38" cy="38" r="24"/><path d="M74 24q9-6 18 0t18 0M75 38q9-6 18 0t18 0M74 52q9-6 18 0t18 0"/><text id="date" x="38" y="42" text-anchor="middle" fill="currentColor" stroke="none" font-size="12" font-weight="800" font-family="Gabarito,sans-serif"></text></svg></div></div>
+        <label>From<input id="f-name" name="name" autocomplete="name" placeholder="Your name" required></label>
+        <label>Write back to<input id="f-email" type="email" name="email" autocomplete="email" placeholder="Your email" required></label>
+        <input type="hidden" name="stamp" id="f-stamp">
+        <button class="solid">Post it</button><p id="sent" role="status"></p>
+      </div>
+    </div></form>
+    <div id="thanks" role="status" hidden><p class="big">Off it flies!</p><p id="note"></p><button class="pill" id="again">Write another</button></div>
+  </div>
+</div></section>
+</main>
 
-    <!-- Projects Section -->
-    <section class="section-green green-section" id="projects">
-        <h2 class="section-header serif-font">Featured Projects</h2>
-        <div class="projects-container">
-            <div class="bracket-card project-card">
-                <h3 class="serif-font">Maize Crop Disease Detection</h3>
-                <p>Machine Learning & Computer Vision pipeline classifying crop diseases to support agricultural decision-making.</p>
-                <div class="project-tags">
-                    <span class="tag-pill">Python</span>
-                    <span class="tag-pill">Computer Vision</span>
-                    <span class="tag-pill">Machine Learning</span>
-                </div>
-                <a href="https://github.com/stacykeago/Maize-Crop-Disease-Detection-Using-Machine-Learning-and-Computer-Vision" target="_blank" style="color: var(--pink-bg); font-weight: 600; text-decoration: none;">View Code <i class="fas fa-arrow-right"></i></a>
-            </div>
+<script>
+/* Google Analytics, only on the real site */
+if (location.hostname === 'stacykeago.github.io') {
+  const s = document.createElement('script');
+  s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-R71825VDTK';
+  document.head.append(s);
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  gtag('js', new Date()); gtag('config', 'G-R71825VDTK');
+}
+</script>
+<script>
+{
+document.documentElement.classList.add('js');
+const $ = id => document.getElementById(id);
+const all = q => [...document.querySelectorAll(q)];
+const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const rnd = n => Math.random() * n;
+const onSee = (el, fn, at = .35) => {
+  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); fn(); } }, { threshold: at });
+  io.observe(el);
+};
 
-            <div class="bracket-card project-card">
-                <h3 class="serif-font">Health Insurance Claim Rejection Prediction</h3>
-                <p>A machine learning model that analyzes risk factors to predict the likelihood of health insurance claim rejections using XGBoost & LightGBM.</p>
-                <div class="project-tags">
-                    <span class="tag-pill">XGBoost</span>
-                    <span class="tag-pill">LightGBM</span>
-                    <span class="tag-pill">Python</span>
-                    <span class="tag-pill">Scikit-Learn</span>
-                </div>
-                <a href="https://github.com/stacykeago/Data.SIL/blob/main/Stacy_XGBoost_LightGBM_.ipynb" target="_blank" style="color: var(--pink-bg); font-weight: 600; text-decoration: none;">View Notebook <i class="fas fa-arrow-right"></i></a>
-            </div>
+/* ---------- Hero: digits that assemble into a greeting ---------- */
+/* Edit the greetings here. Each has a wide and a narrow line break. */
+const HELLO = [
+  { lang: 'en', wide: ['Hello,', "I'm Stacy"], slim: ['Hello,', "I'm", 'Stacy'] },
+  { lang: 'sw', wide: ['Habari,', 'mimi ni Stacy'], slim: ['Habari,', 'mimi ni', 'Stacy'] },
+  { lang: 'de', wide: ['Hallo,', 'ich bin Stacy'], slim: ['Hallo,', 'ich bin', 'Stacy'] }
+];
+const HOLD = 6000; // time each greeting stays, in milliseconds
+const cv = $('digits'), cx = cv.getContext('2d'), home = $('home'), stage = $('stage');
+const FONT = 'Gabarito,"Arial Rounded MT Bold",system-ui,sans-serif';
+let W, H, dpr, step, shapes = [], dots = [], sprites = [], now = 0, paused = false, seen = true, lastSwap = 0, lastTick = 0, moving = true;
+const mouse = { x: -999, y: -999 };
 
-            <div class="bracket-card project-card">
-                <h3 class="serif-font">AES Image Steganography Pipeline</h3>
-                <p>Data security program performing AES-256-GCM encryption and message embedding via LSB techniques.</p>
-                <div class="project-tags">
-                    <span class="tag-pill">Python</span>
-                    <span class="tag-pill">Cryptography</span>
-                    <span class="tag-pill">NumPy</span>
-                </div>
-                <a href="https://github.com/stacykeago" target="_blank" style="color: var(--pink-bg); font-weight: 600; text-decoration: none;">View Repository <i class="fas fa-arrow-right"></i></a>
-            </div>
-        </div>
-    </section>
+function build() {
+  const r = home.getBoundingClientRect(), s = stage.getBoundingClientRect();
+  dpr = Math.min(devicePixelRatio || 1, 2);
+  W = r.width; H = r.height;
+  cv.width = W * dpr; cv.height = H * dpr;
+  const ox = s.left - r.left, oy = s.top - r.top;
+  const key = s.width < 600 ? 'slim' : 'wide', rows = HELLO[0][key].length;
+  const t = document.createElement('canvas'), c = t.getContext('2d', { willReadFrequently: true });
+  c.font = `800 100px ${FONT}`;
+  const sizes = HELLO.map(h => Math.min(s.width / Math.max(...h[key].map(l => c.measureText(l).width)) * 98, s.height / rows / .98));
+  step = Math.max(3.7, Math.min(...sizes) / 17);
+  t.width = s.width; t.height = s.height;
+  shapes = HELLO.map((h, i) => {
+    const size = sizes[i];
+    c.clearRect(0, 0, t.width, t.height);
+    c.font = `800 ${size}px ${FONT}`; c.textBaseline = 'middle';
+    const top = s.height / 2 - (rows - 1) * size * .49;
+    h[key].forEach((l, i) => c.fillText(l, 0, top + i * size * .98));
+    const d = c.getImageData(0, 0, t.width, t.height).data, pts = [];
+    for (let y = step / 2; y < t.height; y += step) for (let x = step / 2; x < t.width; x += step)
+      if (d[((y | 0) * t.width + (x | 0)) * 4 + 3] > 110) pts.push([ox + x, oy + y]);
+    return pts;
+  });
+  const px = Math.ceil(step * 1.9 * dpr);
+  sprites = ['#2d4a27', '#b8233f'].map(col => [...'0123456789'].map(n => {
+    const k = document.createElement('canvas'); k.width = k.height = px;
+    const g = k.getContext('2d');
+    g.font = `700 ${step * 1.36 * dpr}px "Plus Jakarta Sans",system-ui,sans-serif`;
+    g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = col; g.fillText(n, px / 2, px / 2);
+    return k;
+  }));
+  const N = Math.max(...shapes.map(p => p.length));
+  /* start as a loose table of raw numbers filling the screen */
+  const cols = Math.ceil(Math.sqrt(N * W / H)), gx = W / cols, gy = H / Math.ceil(N / cols);
+  dots = Array.from({ length: N }, (_, i) => ({
+    x: (i % cols + .5) * gx, y: ((i / cols | 0) + .5) * gy, vx: 0, vy: 0, tx: 0, ty: 0, a: 1, ta: 1, go: 0,
+    n: rnd(10) | 0, c: rnd(1) < .05 ? 1 : 0, k: .035 + rnd(.03)
+  }));
+  aim(now, still ? 0 : 700);
+  if (still) { dots.forEach(d => { d.x = d.tx; d.y = d.ty; d.a = d.ta; }); draw(); }
+}
+function aim(i, wait) {
+  now = i; lastSwap = performance.now(); moving = true;
+  const p = shapes[i], t0 = lastSwap + wait;
+  /* pair digits and targets left to right, so the change sweeps across */
+  const order = dots.map((_, j) => j).sort((a, b) => dots[a].x - dots[b].x);
+  const tg = p.slice().sort((a, b) => a[0] - b[0]);
+  order.forEach((j, q) => {
+    const d = dots[j], g = tg[Math.min(tg.length - 1, q * tg.length / dots.length | 0)];
+    const first = q === 0 || (q * tg.length / dots.length | 0) !== ((q - 1) * tg.length / dots.length | 0);
+    d.nx = g[0]; d.ny = g[1]; d.na = first ? 1 : 0;
+    d.go = t0 + q / dots.length * 700 + rnd(250);
+    if (still) { d.tx = d.nx; d.ty = d.ny; d.ta = d.na; }
+  });
+  all('[data-l]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.l === i));
+  if (still) { dots.forEach(d => { d.x = d.tx; d.y = d.ty; d.a = d.ta; }); draw(); }
+}
+function draw() {
+  cx.clearRect(0, 0, cv.width, cv.height);
+  const s = sprites[0][0].width, o = s / 2;
+  for (const d of dots) {
+    if (d.a < .03) continue;
+    cx.globalAlpha = d.a;
+    cx.drawImage(sprites[d.c][d.n], d.x * dpr - o, d.y * dpr - o);
+  }
+}
+function frame(t) {
+  if (!seen || paused) return;
+  requestAnimationFrame(frame);
+  if (t - lastSwap > HOLD) aim((now + 1) % HELLO.length, 0);
+  const near = mouse.x > -900;
+  if (!moving && !near && t - lastTick < 130) return;   // settled: only a slow flicker
+  if (t - lastTick > 130) { lastTick = t; for (let i = dots.length / 70; i-- > 0;) dots[rnd(dots.length) | 0].n = rnd(10) | 0; }
+  let busy = 0;
+  for (const d of dots) {
+    if (d.go && t > d.go) { d.go = 0; d.tx = d.nx; d.ty = d.ny; d.ta = d.na; d.vy += rnd(10) - 5; d.live = 1; }
+    if (d.go) busy = 1;
+    if (!d.live) continue;
+    d.vx = (d.vx + (d.tx - d.x) * d.k) * .78;
+    d.vy = (d.vy + (d.ty - d.y) * d.k) * .78;
+    if (near) {
+      const x = d.x - mouse.x, y = d.y - mouse.y, q = x * x + y * y;
+      if (q < 7000) { const f = (1 - q / 7000) * 5 / Math.sqrt(q + 1); d.vx += x * f; d.vy += y * f; }
+    }
+    d.x += d.vx; d.y += d.vy; d.a += (d.ta - d.a) * .08;
+    if (Math.abs(d.vx) + Math.abs(d.vy) > .06 || Math.abs(d.ta - d.a) > .02) busy = 1;
+  }
+  moving = !!busy;
+  draw();
+}
+const run = () => { if (!still) { lastSwap = Math.max(lastSwap, performance.now() - HOLD + 2500); requestAnimationFrame(frame); } };
+home.addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; const r = home.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
+home.addEventListener('pointerleave', () => { mouse.x = mouse.y = -999; moving = true; });
+all('[data-l]').forEach(b => b.addEventListener('click', () => { if (paused) toggle(); aim(+b.dataset.l, 0); }));
+function toggle() { paused = !paused; $('pause').textContent = paused ? 'Play' : 'Pause'; if (!paused) run(); }
+$('pause').addEventListener('click', toggle);
+if (still) $('pause').hidden = true;
+new IntersectionObserver(es => { const s = es.at(-1).isIntersecting; if (s && !seen && !paused) { seen = s; run(); } seen = s; }).observe(home);
+const fonts = document.fonts ? Promise.race([Promise.all([document.fonts.load(`800 100px Gabarito`), document.fonts.load('700 12px "Plus Jakarta Sans"')]), new Promise(r => setTimeout(r, 2500))]) : Promise.resolve();
+fonts.catch(() => {}).then(() => {
+  build(); run();
+  let w = innerWidth, id;
+  addEventListener('resize', () => { if (innerWidth === w) return; w = innerWidth; clearTimeout(id); id = setTimeout(build, 200); });
+});
 
-    <!-- Contact Section -->
-    <section class="section-pink" id="contact">
-        <h2 class="section-header serif-font">Get In Touch</h2>
-        <div class="contact-form-container">
-            <div class="bracket-card">
-                <form action="https://formspree.io/f/mbllpbwk" method="POST" class="custom-form">
-                    <input type="text" name="name" placeholder="Your Name" required>
-                    <input type="email" name="email" placeholder="Your Email" required>
-                    <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
-                    <button type="submit" class="submit-btn">Send Message</button>
-                </form>
-            </div>
-        </div>
-    </section>
+/* ---------- Headings: numbers turn into words, once ---------- */
+all('[data-decode]').forEach(h => {
+  const word = h.textContent;
+  if (still) return;
+  onSee(h, () => {
+    const eye = document.createElement('span'), ear = document.createElement('span');
+    eye.ariaHidden = 'true'; ear.className = 'sr'; ear.textContent = word;
+    h.replaceChildren(eye, ear);
+    const t0 = performance.now();
+    (function go(t) {
+      const n = (t - t0) / 65 - 4;
+      eye.textContent = [...word].map((c, i) => i < n || c === ' ' ? c : rnd(10) | 0).join('');
+      n < word.length ? setTimeout(() => requestAnimationFrame(go), 40) : h.textContent = word;
+    })(t0);
+  }, .6);
+});
 
-    <script>
-        const skillItems = [
-            // Programming Languages
-            { name: "Python", category: "prog-lang", icon: "fab fa-python" },
-            { name: "SQL", category: "prog-lang", icon: "fas fa-database" },
-            { name: "R", category: "prog-lang", icon: "fas fa-code" },
+/* ---------- Maize: 582 photos sorting into two groups ---------- */
+{
+  const c = $('maize'), g = c.getContext('2d'), N = 582, A = 466;
+  const bag = Array.from({ length: N }, (_, i) => i).sort(() => Math.random() - .5);
+  let p = still ? 1 : 0;
+  const paint = () => {
+    const w = c.clientWidth, d = Math.min(devicePixelRatio || 1, 2), cols = 30, gap = 2, s = w / (cols + gap), rows = Math.ceil(N / cols) ;
+    const h = s * (rows + 1);
+    if (c.width !== Math.round(w * d)) { c.width = Math.round(w * d); c.height = Math.round(h * d); }
+    c.style.height = h + 'px';
+    g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, w, h);
+    for (let i = 0; i < N; i++) {
+      const j = bag[i], x0 = (j % cols + 1.5) * s, y0 = ((j / cols | 0) + .75) * s;
+      const left = i < A, k = left ? i : i - A, r = rows;
+      const x1 = left ? ((k / r | 0) + .6) * s : w - ((k / r | 0) + .6) * s, y1 = (k % r + .75) * s;
+      const q = Math.min(1, Math.max(0, p * 1.7 - (j % cols) / cols * .7)), e = q * q * (3 - 2 * q);
+      g.fillStyle = left ? '#f3bd3a' : '#e8c5d8';
+      g.beginPath(); g.arc(x0 + (x1 - x0) * e, y0 + (y1 - y0) * e, s * .36, 0, 7); g.fill();
+    }
+  };
+  new ResizeObserver(paint).observe(c);
+  if (!still) onSee(c, () => {
+    const nums = all('[data-n]'), t0 = performance.now() + 500;
+    (function go(t) {
+      p = Math.min(1, Math.max(0, (t - t0) / 2200)); paint();
+      nums.forEach(b => b.textContent = Math.round(b.dataset.n * p));
+      if (p < 1) requestAnimationFrame(go);
+    })(performance.now());
+  });
+}
 
-            // Spoken Languages
-            { name: "English (Fluent)", category: "spoken-lang", icon: "fas fa-language" },
-            { name: "Kiswahili (Fluent)", category: "spoken-lang", icon: "fas fa-language" },
-            { name: "German (A1)", category: "spoken-lang", icon: "fas fa-language" },
+/* ---------- Claims: test-set counts from the notebook ---------- */
+{
+  const v = [11136, 2161, 1112, 232, 156, 88, 47, 24, 20, 4];
+  $('bars').innerHTML = v.map((n, i) => `<div class="bar" style="--i:${i}"><span>${n.toLocaleString('en')}</span><i style="width:${n / v[0] * 100}%"></i></div>`).join('');
+  all('[data-see]').forEach(e => onSee(e, () => e.classList.remove('wait')));
+}
 
-            // BI & Visualization
-            { name: "Power BI", category: "bi", icon: "fas fa-chart-bar" },
-            { name: "Tableau", category: "bi", icon: "fas fa-chart-pie" },
-            { name: "Excel", category: "bi", icon: "fas fa-file-excel" },
-            { name: "Looker Studio", category: "bi", icon: "fas fa-chart-line" },
+/* ---------- Hidden message: real last-bit (LSB) embedding ---------- */
+{
+  const c = $('pic'), g = c.getContext('2d'), w = 48, h = 30, base = [];
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const k = y / h, sun = Math.hypot(x - 13, y - 15) < 5.5;
+    let col = [236 - k * 20, 170 + k * 34, 196 - k * 96];
+    if (sun) col = [250, 226, 150];
+    const roof = 24 + [0, 0, 1, 1, 1, -2, -2, 0, 0, 2, 2, -1, -1, -1, 1, 1][(x >> 1) % 16];
+    const tower = (x === 33 && y > 2) || (x >= 32 && x <= 34 && y > 13) || Math.hypot(x - 33, y - 11) < 2.9;
+    if (tower || y >= roof) col = [38, 62, 34];
+    if (y >= roof + 2 && x % 4 === 1 && y % 2 === 0) col = [243, 189, 58];
+    base.push(col.map(n => Math.round(n)));
+  }
+  let red = [], edge = 0, target = 0, raf = 0;
+  const hide = () => {
+    const b = new TextEncoder().encode($('msg').value), bytes = [b.length, ...b];
+    const bits = bytes.flatMap(n => Array.from({ length: 8 }, (_, i) => n >> (7 - i) & 1));
+    red = base.map((p, i) => p[0] & 254 | bits[i % bits.length]);   // message repeats to fill the picture
+    const get = o => { let n = 0; for (let i = 0; i < 8; i++) n = n << 1 | red[o * 8 + i] & 1; return n; };
+    const out = new TextDecoder().decode(Uint8Array.from({ length: get(0) }, (_, i) => get(i + 1)));
+    $('read').textContent = out ? 'Read back from the pixels: ' + out : 'Type something to hide it.';
+    paint();
+  };
+  const paint = () => {
+    const im = g.createImageData(w, h);
+    base.forEach((p, i) => {
+      const shown = (i / w | 0) < edge, v = red[i] & 1 ? [243, 189, 58] : [45, 74, 39];
+      im.data.set(shown ? [...v, 255] : [red[i], p[1], p[2], 255], i * 4);
+    });
+    g.putImageData(im, 0, 0);
+  };
+  const sweep = () => { edge += Math.sign(target - edge); paint(); if (edge !== target) raf = requestAnimationFrame(sweep); };
+  $('msg').addEventListener('input', hide);
+  $('peek').addEventListener('click', e => {
+    target = target ? 0 : h;
+    e.target.setAttribute('aria-pressed', !!target);
+    e.target.textContent = target ? 'Show the picture' : 'Show hidden bits';
+    cancelAnimationFrame(raf);
+    if (still) { edge = target; paint(); } else sweep();
+  });
+  hide();
+}
 
-            // Data Science
-            { name: "Machine Learning", category: "ds", icon: "fas fa-brain" },
-            { name: "Big Data", category: "ds", icon: "fas fa-server" },
-            { name: "Data Warehousing", category: "ds", icon: "fas fa-warehouse" },
-            { name: "Predictive Analytics", category: "ds", icon: "fas fa-calculator" },
+/* ---------- Skills: edit the lists here ---------- */
+{
+  const S = {
+    'Programming': ['Python', 'SQL', 'R'],
+    'BI and visualization': ['Power BI', 'Tableau', 'Excel', 'Looker Studio'],
+    'Data science': ['Machine learning', 'Big data', 'Data warehousing', 'Predictive analytics'],
+    'Tools': ['Databricks', 'Docker', 'Jira', 'Confluence'],
+    'AI workflows': ['GitHub Copilot', 'Cursor', 'Power BI Copilot', 'Hugging Face', 'Julius AI', 'PandasAI'],
+    'Languages': ['English (fluent)', 'Kiswahili (fluent)', 'German (A2)']
+  };
+  const names = Object.keys(S);
+  $('cats').innerHTML = ['All', ...names].map((n, i) => `<button class="pill" aria-pressed="${!i}">${n}</button>`).join('');
+  $('wall').innerHTML = names.flatMap((n, i) => S[n].map(s => `<li data-c="${i + 1}">${s}</li>`)).join('');
+  [...$('cats').children].forEach((b, i) => b.addEventListener('click', () => {
+    [...$('cats').children].forEach(o => o.setAttribute('aria-pressed', o === b));
+    $('wall').classList.toggle('pick', i > 0);
+    [...$('wall').children].forEach(l => l.classList.toggle('hit', +l.dataset.c === i));
+  }));
+}
 
-            // Tools
-            { name: "Databricks", category: "tools", icon: "fas fa-cubes" },
-            { name: "Jira", category: "tools", icon: "fab fa-jira" },
-            { name: "Confluence", category: "tools", icon: "fab fa-confluence" },
-            { name: "Docker", category: "tools", icon: "fab fa-docker" },
+/* ---------- Scroll: nav colour and the Nairobi to Berlin line ---------- */
+{
+  const trip = $('trip'), nav = $('nav'), tones = all('[data-tone]');
+  let due = false;
+  const go = () => {
+    due = false;
+    const y = nav.offsetHeight / 2, s = tones.find(e => { const r = e.getBoundingClientRect(); return r.top <= y && r.bottom > y; });
+    if (s) nav.classList.toggle('on-dark', s.dataset.tone === 'dark');
+    const b = trip.parentElement.getBoundingClientRect(), r = trip.getBoundingClientRect();
+    const q = Math.min(1, Math.max(0, (innerHeight * .8 - r.top) / (innerHeight * .75)));
+    const far = Math.max(0, trip.offsetWidth - b.width);
+    trip.style.transform = `translateX(${still ? 0 : -far * q}px)`;
+  };
+  if (still) trip.style.fontSize = 'clamp(40px,11vw,150px)';
+  addEventListener('scroll', () => { if (!due) { due = true; requestAnimationFrame(go); } }, { passive: true });
+  addEventListener('resize', go); go();
+}
 
-            // AI Workflows
-            { name: "GitHub Copilot / Cursor", category: "ai", icon: "fas fa-robot" },
-            { name: "Power BI Copilot", category: "ai", icon: "fas fa-magic" },
-            { name: "Hugging Face", category: "ai", icon: "fas fa-smile" },
-            { name: "Julius AI / PandasAI", category: "ai", icon: "fas fa-microchip" }
-        ];
-
-        function displaySkills(skills) {
-            const grid = document.getElementById('skills-grid');
-            grid.innerHTML = skills.map(s => `
-                <div class="skill-item">
-                    <i class="${s.icon}" style="color: var(--green-bg);"></i>
-                    <span>${s.name}</span>
-                </div>
-            `).join('');
-        }
-
-        function filterSkills(cat, evt) {
-            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-            if (evt) evt.target.classList.add('active');
-
-            if (cat === 'all') {
-                displaySkills(skillItems);
-            } else {
-                displaySkills(skillItems.filter(s => s.category === cat));
-            }
-        }
-
-        displaySkills(skillItems);
-
-        window.addEventListener('scroll', () => {
-            const navbar = document.getElementById('navbar');
-            const greenSections = document.querySelectorAll('.green-section');
-            let isGreen = false;
-
-            greenSections.forEach(sec => {
-                const rect = sec.getBoundingClientRect();
-                if (rect.top <= 80 && rect.bottom >= 80) {
-                    isGreen = true;
-                }
-            });
-
-            if (isGreen) {
-                navbar.classList.add('green-mode');
-            } else {
-                navbar.classList.remove('green-mode');
-            }
-        });
-    </script>
+/* ---------- Contact: a postcard with a stamp you can swap ---------- */
+{
+  const STAMPS = [
+    ['Berlin', '<rect width="92" height="116" fill="#e8c5d8"/><circle cx="25" cy="40" r="13" fill="#f3bd3a"/><path d="M56 6h2v28h-2zM54 34h6l3 82H51z" fill="#2d4a27"/><circle cx="57" cy="38" r="10" fill="#b8233f"/><path d="M0 92h16V80h16v14h14v22H0zM68 86h24v30H68z" fill="#1c3218"/>'],
+    ['Nairobi', '<rect width="92" height="116" fill="#f3bd3a"/><circle cx="46" cy="50" r="30" fill="#b8233f"/><path d="M34 40h24v76H34zM26 30h40l-8 10H34z" fill="#1c3218"/><path d="M37 50h18v4H37zM37 62h18v4H37zM37 74h18v4H37zM37 86h18v4H37z" fill="#f3bd3a"/><path d="M0 104q22-12 46 0t46-2v14H0z" fill="#2d4a27"/>'],
+    ['maize', '<rect width="92" height="116" fill="#2d4a27"/><rect x="31" y="14" width="30" height="80" rx="15" fill="#f3bd3a"/><path d="M41 17v72M51 17v72M32 32h28M32 44h28M32 56h28M32 68h28" stroke="#2d4a27" stroke-width="1.6"/><path d="M46 110Q10 92 20 46q20 22 26 64zM46 110q36-18 26-64-20 22-26 64z" fill="#e8c5d8"/>']
+  ];
+  const form = $('form'), stamp = $('stamp'), notes = [$('sent'), $('sent2')];
+  const say = t => notes.forEach(n => n.textContent = t);
+  let k = 0;
+  const put = () => {
+    stamp.innerHTML = `<svg viewBox="0 0 92 116" preserveAspectRatio="none" aria-hidden="true">${STAMPS[k][1]}</svg>`;
+    stamp.setAttribute('aria-label', `Stamp: ${STAMPS[k][0]}. Tap to swap it`);
+    stamp.title = 'Tap to swap the stamp';
+    $('f-stamp').value = STAMPS[k][0];
+  };
+  put();
+  stamp.addEventListener('click', () => { k = (k + 1) % STAMPS.length; put(); stamp.classList.remove('pop'); void stamp.offsetWidth; stamp.classList.add('pop'); });
+  $('date').textContent = new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (form.classList.contains('sending')) return;
+    form.classList.add('sending'); say('Posting your card');
+    let ok = false;
+    const pause = wait(800);
+    try { ok = (await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })).ok; } catch {}
+    await pause;
+    /* away from the real site the form cannot send, so show the animation and say so */
+    const preview = !ok && location.hostname !== 'stacykeago.github.io';
+    if (!ok && !preview) { form.classList.remove('sending'); return say('Your card was not sent. Try again, or reach me on LinkedIn.'); }
+    say(''); form.classList.add('fly');
+    await wait(still ? 0 : 1400);
+    form.style.visibility = 'hidden';
+    $('note').textContent = preview ? 'This is a preview, so nothing was sent.' : 'Thank you. I will write back to you.';
+    $('thanks').hidden = false; $('again').focus({ preventScroll: true });
+  });
+  $('again').addEventListener('click', () => {
+    if ($('note').textContent.startsWith('Thank')) form.reset();
+    form.classList.remove('sending', 'fly'); form.style.visibility = ''; $('thanks').hidden = true; put(); $('f-msg').focus({ preventScroll: true });
+  });
+}
+}
+</script>
 </body>
 </html>
