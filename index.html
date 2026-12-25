@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stacy Keago | Data portfolio</title>
-<meta name="claude:search" content="Animated personal portfolio website for Stacy Keago, data scientist and analyst in Berlin. Drifting digits assemble into greetings in English, Kiswahili and German. Three projects with live demos, a skills word wall, education and a postcard contact form with swappable stamps, in pink and forest green.">
+<meta name="claude:search" content="Animated personal portfolio website for Stacy Keago, data scientist and analyst in Berlin. Drifting digits assemble into greetings in English, Kiswahili and German. Three projects with live demos, skills as bouncing hand-drawn stickers, education and a postcard contact form with swappable stamps, in pink and forest green.">
 <meta name="description" content="Stacy Keago is a data scientist and analyst in Berlin, studying for a Master's in Data Analytics. Projects in machine learning, computer vision and data security.">
 <meta property="og:title" content="Stacy Keago | Data portfolio">
 <meta property="og:description" content="Data scientist and analyst in Berlin. Machine learning, computer vision and data security projects.">
@@ -55,7 +55,7 @@ nav div{display:flex;gap:clamp(12px,2.4vw,32px)}
 
 <main>
 <style>
-#home{position:relative;display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);min-height:min(100svh,940px);padding:0}
+#home{position:relative;display:grid;min-height:min(100svh,900px);padding:0}
 #digits{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .hero{display:flex;flex-direction:column;padding:104px var(--pad) 40px;position:relative;z-index:1}
 #stage{flex:1;min-height:260px;display:flex;align-items:center}
@@ -67,9 +67,15 @@ nav div{display:flex;gap:clamp(12px,2.4vw,32px)}
 .pill[aria-pressed=true]{background:var(--green);color:var(--blush);border-color:var(--green)}
 .langs .quiet{border-color:transparent;text-decoration:underline;text-underline-offset:.22em}
 .intro{max-width:56ch;font-size:clamp(17px,1.5vw,20px);margin-bottom:16px}
-.me{position:relative;z-index:1;overflow:hidden;background:var(--green)}
-.me img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:86% 30%}
-@media(max-width:820px){#home{grid-template-columns:1fr;min-height:0}.hero{padding-top:108px;padding-bottom:32px}#stage{min-height:300px}.me{height:110vw;max-height:560px}}
+.about{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px clamp(20px,5vw,80px);align-items:start}
+.me{--t:20px;position:relative;width:200px;height:240px;padding:14px;margin:-76px clamp(0px,4vw,60px) 0 0;background:radial-gradient(circle at 50% 50%,transparent 5px,#fffafc 5.5px) calc(var(--t)/-2) calc(var(--t)/-2)/var(--t) var(--t);filter:drop-shadow(0 12px 12px #1c321840);rotate:5deg;animation:bob 5s ease-in-out infinite;transition:rotate .5s cubic-bezier(.3,1.8,.5,1),scale .5s cubic-bezier(.3,1.8,.5,1)}
+.me:hover{rotate:-4deg;scale:1.06}
+.me img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 24%}
+.me svg{position:absolute;left:-58px;bottom:14px;width:124px;color:var(--red);rotate:-14deg}
+@keyframes bob{50%{translate:0 -9px}}
+.calm *{animation-play-state:paused!important}
+@media(max-width:820px){#home{min-height:0}.hero{padding-top:108px;padding-bottom:40px}#stage{min-height:300px}}
+@media(max-width:600px){.about{gap:16px;align-items:start}.me{--t:12px;width:120px;height:144px;padding:9px;margin:4px 4px 0 0;background-image:radial-gradient(circle at 50% 50%,transparent 3px,#fffafc 3.4px)}.me svg{width:84px;left:4px;bottom:-24px}}
 </style>
 <section id="home" data-tone="pink">
   <canvas id="digits" aria-hidden="true"></canvas>
@@ -81,10 +87,12 @@ nav div{display:flex;gap:clamp(12px,2.4vw,32px)}
       <button class="pill" data-l="2" aria-pressed="false">Deutsch</button>
       <button class="pill quiet" id="pause">Pause</button>
     </div>
-    <p class="intro">I'm a data scientist and analyst in Berlin, working towards my Master's in Data Analytics. I dig through complex datasets until the numbers start saying something useful.</p>
-    <div class="links"><a href="https://www.linkedin.com/in/moraas/">LinkedIn</a><a href="https://github.com/stacykeago">GitHub</a><a href="https://www.hackerrank.com/profile/Kstacy">HackerRank</a></div>
+    <div class="about">
+      <div><p class="intro">I'm a data scientist and analyst in Berlin, working towards my Master's in Data Analytics. I dig through complex datasets until the numbers start saying something useful.</p>
+      <div class="links"><a href="https://www.linkedin.com/in/moraas/">LinkedIn</a><a href="https://github.com/stacykeago">GitHub</a><a href="https://www.hackerrank.com/profile/Kstacy">HackerRank</a></div></div>
+      <div class="me"><img src="photo.jpg" width="825" height="1100" alt="Portrait of Stacy Keago in a white shirt, printed on a postage stamp"><svg viewBox="0 0 112 76" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><circle cx="38" cy="38" r="33"/><circle cx="38" cy="38" r="24"/><path d="M74 24q9-6 18 0t18 0M75 38q9-6 18 0t18 0M74 52q9-6 18 0t18 0"/><text x="38" y="42" text-anchor="middle" fill="currentColor" stroke="none" font-size="12" font-weight="800" font-family="Gabarito,sans-serif">Berlin</text></svg></div>
+    </div>
   </div>
-  <div class="me"><img src="photo.jpg" width="825" height="1100" alt="Portrait of Stacy Keago in a white shirt"></div>
 </section>
 
 <style>
@@ -144,11 +152,20 @@ nav div{display:flex;gap:clamp(12px,2.4vw,32px)}
 </div></section>
 
 <style>
-#cats{display:flex;flex-wrap:wrap;gap:8px;margin-block:32px 36px}
-#wall{display:flex;flex-wrap:wrap;gap:.12em .55em;margin:0;padding:0;list-style:none;font:800 clamp(28px,4.7vw,62px)/1.14 Gabarito,system-ui,sans-serif;letter-spacing:-.02em}
-#wall li{transition:opacity .4s,color .4s,transform .4s}
-#wall.pick li{opacity:.2}
-#wall.pick li.hit{opacity:1;color:var(--red)}
+#cats{display:flex;flex-wrap:wrap;gap:8px;margin-block:28px 44px}
+#wall{display:flex;flex-wrap:wrap;justify-content:center;gap:22px 14px;margin:0;padding:0;list-style:none}
+#wall li{width:128px;rotate:var(--r);transition:width .3s}
+#wall.pick li{width:178px}
+#wall li[hidden]{display:none}
+.stk{display:block;width:100%;padding:0;border:0;background:none;cursor:grab;touch-action:manipulation;animation:bob var(--s) ease-in-out var(--w) infinite;transition:transform .7s cubic-bezier(.25,1.9,.4,1)}
+.stk.held{cursor:grabbing;transition:none;animation:none;position:relative;z-index:3}
+.stk svg{display:block;width:82%;margin:auto;overflow:visible;filter:drop-shadow(3px 0 #fffafc) drop-shadow(-3px 0 #fffafc) drop-shadow(0 3px #fffafc) drop-shadow(0 -3px #fffafc) drop-shadow(0 5px 4px #1c321833);transition:transform .45s cubic-bezier(.3,2,.5,1)}
+.stk:hover svg{transform:rotate(-9deg) scale(1.13)}
+.stk.boing svg{animation:boing .8s cubic-bezier(.3,1.5,.5,1)}
+@keyframes boing{20%{transform:scale(1.25,.7) translateY(14px)}50%{transform:scale(.88,1.18) translateY(-26px) rotate(14deg)}75%{transform:scale(1.08,.94)}}
+.stk span{position:relative;display:inline-block;margin-top:-3px;padding:4px 12px 5px;border-radius:15px;background:#fffafc;font:800 16px/1.15 Gabarito,system-ui,sans-serif}
+.pick .stk span{font-size:20px}
+@media(max-width:600px){#wall{gap:20px 4px}#wall li{width:106px}#wall.pick li{width:150px}.stk span{font-size:15px;padding-inline:9px}}
 </style>
 <section id="skills" data-tone="pink"><div class="wrap">
   <h2 data-decode>Skills</h2>
@@ -180,29 +197,29 @@ nav div{display:flex;gap:clamp(12px,2.4vw,32px)}
 #contact{overflow:clip}
 #contact .lead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 48px;margin-bottom:48px}
 #contact .lead p{max-width:44ch}
-.desk{position:relative;max-width:980px;margin-inline:auto}
-#form{position:relative;padding:14px;border-radius:10px;transform:rotate(-1.6deg);transition:transform .5s cubic-bezier(.3,1.6,.5,1);background:repeating-linear-gradient(-45deg,var(--red) 0 16px,var(--blush) 16px 32px,var(--green) 32px 48px,var(--blush) 48px 64px);box-shadow:0 26px 40px -22px #1c321880}
+.desk{position:relative;max-width:780px;margin-inline:auto}
+#form{position:relative;padding:11px;border-radius:10px;transform:rotate(-1.6deg);transition:transform .5s cubic-bezier(.3,1.6,.5,1);background:repeating-linear-gradient(-45deg,var(--red) 0 16px,var(--blush) 16px 32px,var(--green) 32px 48px,var(--blush) 48px 64px);box-shadow:0 26px 40px -22px #1c321880}
 #form:focus-within{transform:none}
 .card{display:grid;grid-template-columns:1.15fr 1fr;background:#fffafc;border-radius:3px}
-.card>div{padding:clamp(20px,3vw,36px)}
-.card>div+div{border-left:2px solid #2d4a2740;display:flex;flex-direction:column;gap:18px}
+.card>div{padding:clamp(18px,2.4vw,26px)}
+.card>div+div{border-left:2px solid #2d4a2740;display:flex;flex-direction:column;gap:12px}
 #form label{font-weight:700;font-size:15px;display:block}
-#form input,#form textarea{display:block;width:100%;border:0;border-radius:0;background:none;padding:0 4px;color:var(--green);font:27px/40px "Gochi Hand","Bradley Hand","Comic Sans MS",cursive}
-#form input{height:44px;border-bottom:2px dashed #2d4a2780}
-#form textarea{height:282px;margin-top:6px;resize:none;background:repeating-linear-gradient(transparent 0 38px,#2d4a2740 38px 40px) local}
+#form input,#form textarea{display:block;width:100%;border:0;border-radius:0;background:none;padding:0 4px;color:var(--green);font:23px/34px "Gochi Hand","Bradley Hand","Comic Sans MS",cursive}
+#form input{height:40px;border-bottom:2px dashed #2d4a2780}
+#form textarea{height:238px;margin-top:6px;resize:none;background:repeating-linear-gradient(transparent 0 32px,#2d4a2740 32px 34px) local}
 #form ::placeholder{color:#2d4a27a6;opacity:1}
-.post{display:flex;justify-content:space-between;gap:12px;min-height:138px}
-.to{font:27px/1.25 "Gochi Hand","Bradley Hand","Comic Sans MS",cursive}
+.post{display:flex;justify-content:space-between;gap:12px;min-height:116px}
+.to{font:24px/1.25 "Gochi Hand","Bradley Hand","Comic Sans MS",cursive}
 .stampbox{position:relative;flex:none}
-#stamp{display:block;width:108px;height:132px;padding:8px;border:0;cursor:pointer;background:radial-gradient(circle at 6px 6px,transparent 3.4px,var(--pink) 3.8px) -6px -6px/12px 12px;transform:rotate(4deg);transition:transform .35s cubic-bezier(.3,1.8,.5,1)}
+#stamp{display:block;width:84px;height:108px;padding:8px;border:0;cursor:pointer;background:radial-gradient(circle at 6px 6px,transparent 3.4px,var(--pink) 3.8px) -6px -6px/12px 12px;transform:rotate(4deg);transition:transform .35s cubic-bezier(.3,1.8,.5,1)}
 #stamp:hover{transform:rotate(-5deg) scale(1.07)}
 #stamp.pop{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
 @keyframes pop{0%{transform:rotate(26deg) scale(.4)}}
 #stamp svg{display:block;width:100%;height:100%}
-#mark{position:absolute;left:-52px;top:38px;width:112px;color:var(--red);opacity:0;pointer-events:none;transform:rotate(-14deg)}
+#mark{position:absolute;left:-46px;top:30px;width:92px;color:var(--red);opacity:0;pointer-events:none;transform:rotate(-14deg)}
 .sending #mark{opacity:.9;animation:thunk .4s cubic-bezier(.3,1.5,.5,1)}
 @keyframes thunk{0%{opacity:0;transform:rotate(6deg) scale(2.6)}}
-#form .solid{align-self:start;border-radius:99px;font:800 21px/1 Gabarito,system-ui,sans-serif;padding:14px 28px;background:var(--red);color:#fff;transition:transform .3s cubic-bezier(.3,1.8,.5,1)}
+#form .solid{align-self:start;border-radius:99px;font:800 19px/1 Gabarito,system-ui,sans-serif;padding:13px 24px;background:var(--red);color:#fff;transition:transform .3s cubic-bezier(.3,1.8,.5,1)}
 #form .solid:hover{background:var(--green);transform:rotate(-3deg) scale(1.05)}
 #sent{margin:0;font-weight:700;font-size:15px}
 #form.fly{animation:fly 1.5s cubic-bezier(.5,-.25,.7,.6) forwards;pointer-events:none}
@@ -210,7 +227,7 @@ nav div{display:flex;gap:clamp(12px,2.4vw,32px)}
 #thanks{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:18px;text-align:center}
 #thanks .big{font-size:clamp(38px,6vw,72px);animation:pop .6s cubic-bezier(.3,1.6,.5,1)}
 [hidden]{display:none!important}
-@media(max-width:700px){.card{grid-template-columns:1fr}.card>div:last-child{order:-1;border:0;border-bottom:2px solid #2d4a2740}.card>div:last-child .solid,.card #sent{display:none}#form textarea{height:202px}.below{display:block!important}#form{padding:10px}}
+@media(max-width:700px){.card{grid-template-columns:1fr}.card>div:last-child{order:-1;border:0;border-bottom:2px solid #2d4a2740}.card>div:last-child .solid,.card #sent{display:none}#form textarea{height:170px}.below{display:block!important}#form{padding:10px}}
 .below{display:none}.below .solid{margin-top:18px}.below #sent2{font-weight:700;font-size:15px;margin-top:10px}
 </style>
 <section id="contact" data-tone="pink"><div class="wrap">
@@ -366,7 +383,7 @@ const run = () => { if (!still) { lastSwap = Math.max(lastSwap, performance.now(
 home.addEventListener('pointermove', e => { if (e.pointerType === 'touch') return; const r = home.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
 home.addEventListener('pointerleave', () => { mouse.x = mouse.y = -999; moving = true; });
 all('[data-l]').forEach(b => b.addEventListener('click', () => { if (paused) toggle(); aim(+b.dataset.l, 0); }));
-function toggle() { paused = !paused; $('pause').textContent = paused ? 'Play' : 'Pause'; if (!paused) run(); }
+function toggle() { paused = !paused; $('pause').textContent = paused ? 'Play' : 'Pause'; document.body.classList.toggle('calm', paused); if (!paused) run(); }
 $('pause').addEventListener('click', toggle);
 if (still) $('pause').hidden = true;
 new IntersectionObserver(es => { const s = es.at(-1).isIntersecting; if (s && !seen && !paused) { seen = s; run(); } seen = s; }).observe(home);
@@ -475,24 +492,82 @@ all('[data-decode]').forEach(h => {
   hide();
 }
 
-/* ---------- Skills: edit the lists here ---------- */
+/* ---------- Skills: stickers. Edit the lists here: name, then drawing ---------- */
 {
+  const G = '#2d4a27', D = '#1c3218', R = '#b8233f', Y = '#f3bd3a', K = '#e07fae', W = '#fffafc';
+  const face = (x, y, c = D, k = 1) => `<g transform="translate(${x} ${y}) scale(${k})"><circle cx="-6" r="2.2" fill="${c}"/><circle cx="6" r="2.2" fill="${c}"/><path d="M-4 5q4 5 8 0" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round"/></g>`;
+  const box = (x, y, w, h, c, q = 5) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${q}" fill="${c}"/>`;
+  const dot = (x, y, q, c) => `<circle cx="${x}" cy="${y}" r="${q}" fill="${c}"/>`;
+  const path = (d, c) => `<path d="${d}" fill="${c}"/>`;
+  const line = (d, c, w = 3) => `<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const spark = (x, y, c) => path(`M${x} ${y - 9}q2 7 9 9q-7 2-9 9q-2-7-9-9q7-2 9-9z`, c);
   const S = {
-    'Programming': ['Python', 'SQL', 'R'],
-    'BI and visualization': ['Power BI', 'Tableau', 'Excel', 'Looker Studio'],
-    'Data science': ['Machine learning', 'Big data', 'Data warehousing', 'Predictive analytics'],
-    'Tools': ['Databricks', 'Docker', 'Jira', 'Confluence'],
-    'AI workflows': ['GitHub Copilot', 'Cursor', 'Power BI Copilot', 'Hugging Face', 'Julius AI', 'PandasAI'],
-    'Languages': ['English (fluent)', 'Kiswahili (fluent)', 'German (A2)']
+    'Programming': [
+      ['Python', line('M58 66H26q-12 0-12-10t12-10h26q12 0 12-10T52 26H38', G, 15) + dot(34, 25, 13, G) + face(33, 23, W, .9) + line('M21 28l-8 3', R, 3)],
+      ['SQL', path('M12 20v42q0 10 28 10t28-10V20z', K) + `<ellipse cx="40" cy="20" rx="28" ry="10" fill="${R}"/>` + line('M12 38q0 9 28 9t28-9', R) + face(40, 56)],
+      ['R', path('M14 70V10h30q22 0 22 20 0 13-11 18l13 22H49L38 51h-7v19z', Y) + face(38, 29)]],
+    'BI and visualization': [
+      ['Power BI', box(10, 42, 17, 30, K) + box(31, 26, 18, 46, Y) + box(53, 8, 18, 64, G) + face(62, 28, W, .8) + face(40, 44, D, .8) + face(18.5, 55, D, .8)],
+      ['Tableau', dot(40, 40, 31, R) + path('M40 40V9a31 31 0 0 1 29 41z', Y) + face(31, 46, W, 1.1)],
+      ['Excel', box(10, 10, 60, 60, G, 8) + line('M10 30h60M30 10v60M50 10v60M10 50h60', '#6f9a63', 2.5) + box(24, 28, 34, 26, W, 6) + face(41, 38)],
+      ['Looker Studio', line('M54 54l16 16', D, 10) + dot(35, 35, 27, G) + dot(35, 35, 20, W) + face(35, 33, D, 1.2)]],
+    'Data science': [
+      ['Machine learning', line('M40 18V8', D) + dot(40, 7, 5, R) + box(12, 18, 56, 44, K, 14) + box(5, 32, 7, 16, D, 3) + box(68, 32, 7, 16, D, 3) + box(20, 27, 40, 26, W, 10) + face(40, 37) + box(26, 62, 28, 10, D, 4)],
+      ['Big data', path('M20 64a17 17 0 0 1-2-34 23 23 0 0 1 43-3 19 19 0 0 1-1 37z', Y) + face(40, 44, D, 1.2) + dot(26, 73, 3, R) + dot(40, 75, 3, R) + dot(54, 73, 3, R)],
+      ['Data warehousing', path('M6 34L40 8l34 26v6H6z', R) + box(12, 38, 56, 34, Y, 2) + box(29, 48, 22, 24, G, 2) + face(40, 57, W, .75)],
+      ['Predictive analytics', path('M20 74l7-14h26l7 14z', G) + dot(40, 36, 27, K) + face(40, 38, D, 1.2) + spark(56, 14, Y) + spark(20, 20, W)]],
+    'Tools': [
+      ['Databricks', box(8, 52, 30, 18, R, 3) + box(42, 52, 30, 18, R, 3) + box(24, 31, 32, 18, Y, 3) + box(10, 10, 28, 18, R, 3) + box(42, 10, 28, 18, R, 3) + face(40, 38, D, .9)],
+      ['Docker', box(6, 22, 68, 42, G, 5) + line('M16 30v26M64 30v26', '#6f9a63', 4) + face(40, 41, W, 1.2) + line('M40 22V8M26 22L40 8l14 14', D, 3)],
+      ['Jira', path('M8 20h64v13a8 8 0 0 0 0 16v13H8V49a8 8 0 0 0 0-16z', Y) + line('M56 24v34', R, 3) + face(34, 39, D, 1.2)],
+      ['Confluence', `<g transform="rotate(9 40 40)">${box(20, 10, 46, 58, K, 5)}</g>` + box(14, 10, 46, 60, W, 5) + line('M22 22h30M22 31h20', G) + face(37, 48) + `<rect x="14" y="10" width="46" height="60" rx="5" fill="none" stroke="${D}" stroke-width="2.5"/>`]],
+    'AI workflows': [
+      ['GitHub Copilot', path('M6 38L74 10 56 70 36 52z', K) + path('M36 52L74 10 30 46v22z', R) + face(50, 43, W, .75)],
+      ['Cursor', path('M18 8l46 34-20 4 11 20-12 6-11-21-14 14z', D) + face(34, 37, W, .8)],
+      ['Power BI Copilot', box(12, 44, 16, 28, Y) + box(32, 28, 16, 44, K) + box(52, 38, 16, 34, G) + face(40, 44, D, .8) + spark(62, 18, R) + spark(20, 24, R)],
+      ['Hugging Face', path('M40 72Q6 48 9 28 12 12 26 12q10 0 14 10 4-10 14-10 14 0 17 16 3 20-31 44z', R) + face(40, 36, W, 1.3) + dot(23, 44, 4, K) + dot(57, 44, 4, K)],
+      ['Julius AI', path('M12 12h56q6 0 6 6v32q0 6-6 6H38L22 72V56H12q-6 0-6-6V18q0-6 6-6z', G) + face(40, 32, W, 1.3)],
+      ['PandasAI', dot(17, 19, 11, D) + dot(63, 19, 11, D) + `<ellipse cx="40" cy="42" rx="32" ry="29" fill="${W}" stroke="${D}" stroke-width="2.5"/><ellipse cx="27" cy="38" rx="8" ry="10" fill="${D}" transform="rotate(25 27 38)"/><ellipse cx="53" cy="38" rx="8" ry="10" fill="${D}" transform="rotate(-25 53 38)"/>` + dot(28, 37, 2.6, W) + dot(52, 37, 2.6, W) + dot(40, 48, 3.5, D) + line('M35 54q5 5 10 0', D, 2)]],
+    'Languages': [
+      ['English (fluent)', line('M60 36q14-2 12 9t-16 9', R, 5) + path('M10 30h52v20q0 20-20 20H30Q10 70 10 50z', R) + face(36, 46, W, 1.2) + line('M26 21q-4-5 0-10M40 21q-4-5 0-10', D, 3)],
+      ['Kiswahili (fluent)', [...Array(10)].map((_, i) => `<rect x="36.5" y="2" width="7" height="16" rx="3.5" fill="${R}" transform="rotate(${i * 36} 40 40)"/>`).join('') + dot(40, 40, 21, Y) + face(40, 38, D, 1.2)],
+      ['German (A2)', line('M26 66L52 40Q68 24 56 15T40 28Q36 6 24 15T28 40l26 26', '#a9622b', 10) + face(40, 47, W, .8) + dot(20, 25, 1.8, W) + dot(60, 25, 1.8, W) + dot(33, 60, 1.8, W) + dot(48, 60, 1.8, W)]]
   };
-  const names = Object.keys(S);
-  $('cats').innerHTML = ['All', ...names].map((n, i) => `<button class="pill" aria-pressed="${!i}">${n}</button>`).join('');
-  $('wall').innerHTML = names.flatMap((n, i) => S[n].map(s => `<li data-c="${i + 1}">${s}</li>`)).join('');
-  [...$('cats').children].forEach((b, i) => b.addEventListener('click', () => {
-    [...$('cats').children].forEach(o => o.setAttribute('aria-pressed', o === b));
-    $('wall').classList.toggle('pick', i > 0);
-    [...$('wall').children].forEach(l => l.classList.toggle('hit', +l.dataset.c === i));
+  const names = Object.keys(S), wall = $('wall'), cats = $('cats');
+  cats.innerHTML = ['All', ...names].map((n, i) => `<button class="pill" aria-pressed="${!i}">${n}</button>`).join('');
+  let n = 0;
+  wall.innerHTML = names.flatMap((c, i) => S[c].map(([t, art]) => {
+    n++;
+    return `<li data-c="${i + 1}" style="--r:${[-6, 4, -2, 7, -4, 3, -7][n % 7]}deg;--s:${3.4 + n * 7 % 5 * .4}s;--w:-${n * 13 % 9 * .5}s"><button class="stk"><svg viewBox="0 0 80 80" aria-hidden="true">${art}</svg><span>${t}</span></button></li>`;
+  })).join('');
+  const items = [...wall.children];
+  /* pick a type: its stickers hop together and grow, the rest pop away */
+  [...cats.children].forEach((b, i) => b.addEventListener('click', () => {
+    const was = new Map(items.filter(l => !l.hidden).map(l => [l, l.getBoundingClientRect()]));
+    [...cats.children].forEach(o => o.setAttribute('aria-pressed', o === b));
+    wall.classList.toggle('pick', i > 0);
+    items.forEach(l => { l.style.transition = 'none'; l.hidden = i > 0 && +l.dataset.c !== i; });
+    if (still) return;
+    items.filter(l => !l.hidden).forEach((l, j) => {
+      const a = was.get(l), z = l.getBoundingClientRect();
+      const from = a ? `translate(${a.left - z.left}px,${a.top - z.top}px) scale(${a.width / z.width})` : 'scale(0)';
+      l.animate([{ transform: from }, { transform: 'none' }], { duration: 650, delay: j * 18, easing: 'cubic-bezier(.3,1.5,.5,1)', fill: 'backwards' });
+    });
   }));
+  /* tap to make one jump, or drag it with a mouse and let it spring back */
+  wall.addEventListener('click', e => {
+    const k = e.target.closest('.stk'); if (!k) return;
+    k.classList.remove('boing'); void k.offsetWidth; k.classList.add('boing');
+  });
+  wall.addEventListener('pointerdown', e => {
+    const k = e.target.closest('.stk'); if (!k || e.pointerType !== 'mouse' || e.button) return;
+    const x = e.clientX, y = e.clientY;
+    k.setPointerCapture(e.pointerId);
+    const move = m => { k.classList.add('held'); k.style.transform = `translate(${m.clientX - x}px,${m.clientY - y}px)`; };
+    const drop = () => { k.removeEventListener('pointermove', move); k.classList.remove('held'); void k.offsetWidth; k.style.transform = ''; };
+    k.addEventListener('pointermove', move);
+    k.addEventListener('lostpointercapture', drop, { once: true });
+  });
 }
 
 /* ---------- Scroll: nav colour and the Nairobi to Berlin line ---------- */
