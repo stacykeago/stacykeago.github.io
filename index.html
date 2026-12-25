@@ -20,7 +20,7 @@ html{scroll-behavior:smooth;scroll-padding-top:0}
 body{margin:0;background:var(--pink);color:var(--green);font:17px/1.6 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,p{margin:0}
 h2,h3,.big{font-family:Gabarito,"Arial Rounded MT Bold",system-ui,sans-serif;font-weight:800;line-height:1.02;letter-spacing:-.02em}
-h2{font-size:clamp(40px,7vw,88px)}
+h2{font-size:clamp(32px,4vw,50px)}
 h3{font-size:clamp(28px,3.4vw,44px);text-wrap:balance}
 a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:2px}
 a:hover{text-decoration-thickness:4px}
@@ -182,13 +182,13 @@ nav div{display:flex;gap:clamp(12px,2.4vw,32px)}
 
 <style>
 #education{overflow:clip}
-#trip{font-size:clamp(38px,11vw,150px);color:var(--pink);margin:24px 0 36px;line-height:1}
-.edu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px)}
-.edu img{display:block;width:100%;height:clamp(300px,36vw,480px);object-fit:cover;margin-bottom:20px}
-.edu h3{font-size:clamp(24px,2.2vw,32px)}
-.edu p{margin-top:8px}
+#trip{font-size:clamp(21px,2vw,26px);font-weight:500;letter-spacing:0;color:var(--pink);margin:10px 0 36px;line-height:1.2}
+.edu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);max-width:900px}
+.edu img{display:block;width:100%;height:clamp(150px,16vw,200px);object-fit:cover;margin-bottom:16px}
+.edu h3{font-size:21px;line-height:1.15}
+.edu p{margin-top:6px;font-size:16px}
 .edu .yr{color:var(--maize);font-weight:700}
-@media(max-width:820px){.edu{grid-template-columns:1fr;gap:44px}}
+@media(max-width:820px){.edu{grid-template-columns:1fr;gap:24px}.edu article{grid-template-columns:112px minmax(0,1fr);column-gap:18px;align-items:center;display:grid}.edu article>*{grid-column:2}.edu article img{grid-column:1;grid-row:1/4;height:124px;margin:0}}
 </style>
 <section id="education" class="dark" data-tone="dark"><div class="wrap">
   <h2 data-decode>Education</h2>
